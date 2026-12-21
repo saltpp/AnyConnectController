@@ -407,7 +407,7 @@ namespace AnyConnectController
 
 
             // Find popup dialog
-            n = 200; // 100;
+            n = 1800;   // 100msec x 1800 = about 3 min (Secure Client may take 30+ sec to show the PIN dialog)
             IntPtr hWndDialogPassword = IntPtr.Zero;
             while (--n > 0 && hWndDialogPassword == IntPtr.Zero)
             {
