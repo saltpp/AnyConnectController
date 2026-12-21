@@ -4,7 +4,9 @@
 [English README](README.md)
 
 ## 概要
-- １クリックで、Cisco AnyConnect Secure Mobility Client に自動で PIN を入力するツールです
+- １クリックで、Cisco Secure Client（旧 Cisco AnyConnect Secure Mobility Client）に自動で PIN を入力するツールです
+
+- Cisco Secure Client 5.1.9（日本語 UI）で動作を確認しています。旧 AnyConnect には対応していません
 
 - PIN は Data Protection API (DPAPI) で暗号化して保存しています
 
@@ -26,9 +28,11 @@
 
 
 ## 開発メモ
-- Cisco AnyConnect Secure Mobility Client の PATH は環境毎に違うかもしれません、その場合は Constants class の FULL_PATH_ANY_CONNECT を修正して、ビルドし直してください
+- Cisco Secure Client の PATH は環境毎に違うかもしれません、その場合は Constants class の FULL_PATH_SECURE_CLIENT を修正して、ビルドし直してください
 
-- CLI の vpncli.exe が用意されてて、コマンドラインからは自動で PIN を入力して接続・切断は可能です。が、Cisco AnyConnect Secure Mobility Client が起動していると、接続はできないので、Cisco AnyConnect Secure Mobility Client を叩くのを作ってみました。
+- ウィンドウやボタンの検索には、Secure Client の日本語 UI の表示名（「Ciscoセキュアクライアント」「接続」「切断」など）を使っています。英語 UI など表示名が違う環境では、Constants class の CAPTION_* を修正して、ビルドし直してください
+
+- CLI の vpncli.exe が用意されてて、コマンドラインからは自動で PIN を入力して接続・切断は可能です。が、Cisco Secure Client の GUI が起動していると、接続はできないので、GUI を叩くのを作ってみました。
 
     - in.txt に Username と PIN を書いて、
       ```

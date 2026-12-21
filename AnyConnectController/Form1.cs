@@ -219,7 +219,7 @@ namespace AnyConnectController
             try
             {
                 Debug.WriteLine("Launch AnyConnect");
-                Process.Start(Constants.FULL_PATH_ANY_CONNECT);
+                Process.Start(Constants.FULL_PATH_SECURE_CLIENT);
             }
             catch (Exception ex)
             {
@@ -238,7 +238,7 @@ namespace AnyConnectController
             IntPtr hWnd = IntPtr.Zero;
             while (--n > 0 && hWnd == IntPtr.Zero)
             {
-                hWnd = FindWindow("#32770", "Cisco AnyConnect Secure Mobility Client");
+                hWnd = FindWindow("#32770", Constants.CAPTION_MAIN_WINDOW);
                 Debug.WriteLine("hWnd = " + hWnd.ToString("X"));
                 Thread.Sleep(100);     // 100msec
             }
@@ -383,7 +383,7 @@ namespace AnyConnectController
 
 
             // Find connect button
-            IntPtr hWndConnectButton = FindChildButton(hWndChildDialog, "Connect");
+            IntPtr hWndConnectButton = FindChildButton(hWndChildDialog, Constants.CAPTION_BUTTON_CONNECT);
             if (hWndConnectButton == IntPtr.Zero)
             {
 #if DEBUG
@@ -411,7 +411,7 @@ namespace AnyConnectController
             IntPtr hWndDialogPassword = IntPtr.Zero;
             while (--n > 0 && hWndDialogPassword == IntPtr.Zero)
             {
-                hWndDialogPassword = FindWindowByClassAndCaptionForwardMatch("#32770", "Cisco AnyConnect |");
+                hWndDialogPassword = FindWindowByClassAndCaptionForwardMatch("#32770", Constants.CAPTION_PASSWORD_DIALOG_PREFIX);
                 Debug.WriteLine("hWndDialogPassword = " + hWndDialogPassword.ToString("X"));
                 Thread.Sleep(100);     // 100msec
             }
@@ -449,7 +449,7 @@ namespace AnyConnectController
 
 
             // Find ok button
-            IntPtr hWndButtonOk = FindChildButton(hWndDialogPassword, "OK");
+            IntPtr hWndButtonOk = FindChildButton(hWndDialogPassword, Constants.CAPTION_BUTTON_OK);
             if (hWndButtonOk == IntPtr.Zero)
             {
 #if DEBUG
@@ -497,7 +497,7 @@ namespace AnyConnectController
 
 
             // Find disconenct button
-            IntPtr hWndDisconnectButton = FindChildButton(hWndChildDialog, "Disconnect");
+            IntPtr hWndDisconnectButton = FindChildButton(hWndChildDialog, Constants.CAPTION_BUTTON_DISCONNECT);
             if (hWndDisconnectButton == IntPtr.Zero)
             {
 #if DEBUG
