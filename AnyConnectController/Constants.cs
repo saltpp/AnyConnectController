@@ -8,7 +8,15 @@ namespace AnyConnectController
 {
     internal static class Constants
     {
-        public const string FULL_PATH_ANY_CONNECT = @"C:\Program Files (x86)\Cisco\Cisco AnyConnect Secure Mobility Client\vpnui.exe";
+        // Cisco Secure Client (confirmed with Secure Client 5.1.9, Japanese UI)
+        public const string FULL_PATH_SECURE_CLIENT = @"C:\Program Files (x86)\Cisco\Cisco Secure Client\UI\csc_ui.exe";
+
+        // Window / button captions of Cisco Secure Client (Japanese UI)
+        public const string CAPTION_MAIN_WINDOW = "Ciscoセキュアクライアント";
+        public const string CAPTION_PASSWORD_DIALOG_PREFIX = "Ciscoセキュアクライアント |";   // followed by " <server>"
+        public const string CAPTION_BUTTON_CONNECT = "接続";
+        public const string CAPTION_BUTTON_DISCONNECT = "切断";
+        public const string CAPTION_BUTTON_OK = "OK";
 
         // Keys for App.config
         public const string KEY_PASSWORD = "Password";
