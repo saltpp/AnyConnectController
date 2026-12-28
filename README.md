@@ -43,6 +43,9 @@
     vpncli.exe disconnect
     ```
 ## History
+- Ver.1.1.0
+  - Support Cisco Secure Client (tested with 5.1.9, Japanese UI). The old AnyConnect client is no longer supported
+  - Wait up to about 3 min for the PIN dialog
 - Ver.1.0.0
   - Initial release
 

@@ -370,7 +370,10 @@ code {
 <h2 id="%E6%A6%82%E8%A6%81">概要</h2>
 <ul>
 <li>
-<p>１クリックで、Cisco AnyConnect Secure Mobility Client に自動で PIN を入力するツールです</p>
+<p>１クリックで、Cisco Secure Client（旧 Cisco AnyConnect Secure Mobility Client）に自動で PIN を入力するツールです</p>
+</li>
+<li>
+<p>Cisco Secure Client 5.1.9（日本語 UI）で動作を確認しています。旧 AnyConnect には対応していません</p>
 </li>
 <li>
 <p>PIN は Data Protection API (DPAPI) で暗号化して保存しています</p>
@@ -381,6 +384,7 @@ code {
 </ul>
 <h2 id="%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E6%96%B9%E6%B3%95">インストール方法</h2>
 <ul>
+<li><a href="https://github.com/saltpp/AnyConnectController/releases">https://github.com/saltpp/AnyConnectController/releases</a> から zip ファイルをダウンロードして解凍してください</li>
 <li>AnyConnectController.exe と AnyConnectController.exe.Config を任意のディレクトリに置いてください</li>
 </ul>
 <h2 id="%E3%82%A2%E3%83%B3%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E6%96%B9%E6%B3%95">アンインストール方法</h2>
@@ -395,10 +399,13 @@ code {
 <h2 id="%E9%96%8B%E7%99%BA%E3%83%A1%E3%83%A2">開発メモ</h2>
 <ul>
 <li>
-<p>Cisco AnyConnect Secure Mobility Client の PATH は環境毎に違うかもしれません、その場合は Constants class の FULL_PATH_ANY_CONNECT を修正して、ビルドし直してください</p>
+<p>Cisco Secure Client の PATH は環境毎に違うかもしれません、その場合は Constants class の FULL_PATH_SECURE_CLIENT を修正して、ビルドし直してください</p>
 </li>
 <li>
-<p>CLI の vpncli.exe が用意されてて、コマンドラインからは自動で PIN を入力して接続・切断は可能です。が、Cisco AnyConnect Secure Mobility Client が起動していると、接続はできないので、Cisco AnyConnect Secure Mobility Client を叩くのを作ってみました。</p>
+<p>ウィンドウやボタンの検索には、Secure Client の日本語 UI の表示名（「Ciscoセキュアクライアント」「接続」「切断」など）を使っています。英語 UI など表示名が違う環境では、Constants class の CAPTION_* を修正して、ビルドし直してください</p>
+</li>
+<li>
+<p>CLI の vpncli.exe が用意されてて、コマンドラインからは自動で PIN を入力して接続・切断は可能です。が、Cisco Secure Client の GUI が起動していると、接続はできないので、GUI を叩くのを作ってみました。</p>
 <ul>
 <li>in.txt に Username と PIN を書いて、<pre class="hljs"><code><div>Username
 PIN
@@ -413,6 +420,12 @@ PIN
 </ul>
 <h2 id="history">History</h2>
 <ul>
+<li>Ver.1.1.0
+<ul>
+<li>Cisco Secure Client に対応（5.1.9、日本語 UI で確認）。旧 AnyConnect は非対応</li>
+<li>PIN 入力ダイアログを最大約3分待つように変更</li>
+</ul>
+</li>
 <li>Ver.1.0.0
 <ul>
 <li>最初のリリース</li>
