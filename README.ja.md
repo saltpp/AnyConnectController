@@ -50,6 +50,9 @@
  
 
 ## History
+- Ver.1.1.0
+  - Cisco Secure Client に対応（5.1.9、日本語 UI で確認）。旧 AnyConnect は非対応
+  - PIN 入力ダイアログを最大約3分待つように変更
 - Ver.1.0.0
   - 最初のリリース
 
